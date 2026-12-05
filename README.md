@@ -49,6 +49,12 @@ supabase/migrations/0011_training_services.sql
 npm run dev
 ```
 
+## Deploy the prepared archive to Vercel
+
+The prepared deployment archive includes a `.env.production` file containing only the Supabase project URL and browser-safe anon/publishable key from the existing local configuration. These values are visible in the client bundle by design; never add a Supabase `service_role` key to the frontend or archive.
+
+Before deploying this archive against the existing Supabase project, apply `supabase/migrations/0011_training_services.sql` once in the Supabase SQL Editor, after the earlier migrations. Do not rerun `0000_cleanup.sql` on the existing project; it deletes application data. The archive is configured for Vercel's default Vite build (`npm run build`, output directory `dist`).
+
 ## Demo accounts (seed)
 
 - Admin — `admin@trblink.dz` / `Admin123!`
