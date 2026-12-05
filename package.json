@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "TRBlink — Connecting Education & Careers",
+  "description": "TRBlink — Training Research Business",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",

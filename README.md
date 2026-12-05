@@ -1,4 +1,4 @@
-# TRBlink — Connecting Education & Careers
+# TRBlink — Training Research Business
 
 منصة رقمية تربط الطلبة بالتربصات وفرص العمل والتكوينات المهنية في الجزائر. Arabic-first (RTL) with French support, built on React + Vite + Tailwind + Supabase.
 
@@ -39,6 +39,8 @@ supabase/migrations/0006_notifications_payments.sql
 supabase/migrations/0007_rls.sql
 supabase/migrations/0008_storage.sql
 supabase/migrations/0009_seed.sql
+supabase/migrations/0010_moderation.sql
+supabase/migrations/0011_training_services.sql
 ```
 
 4. Run the app:
@@ -56,16 +58,23 @@ npm run dev
 
 ## Demo workflows
 
-1. **Student applies → Company accepts → Certificate**
-   Login as student → apply to an opportunity → login as company → open applicants → accept → the student receives a notification → admin issues a certificate → student verifies it on `/certificates/:id`.
+1. **Student applies → Company accepts → Report and certificate**
+   Login as student → apply to an internship → login as company → accept → the student submits the completed report → admin publishes it → the student pays the certificate fee → the platform issues a QR-verifiable certificate.
 
 2. **Teacher approval (RLS demo)**
    Register as teacher → admin approves in `Admin → Teachers` → teacher gets push notification → full access unlocked.
 
 3. **Workshop payment split**
-   Student registers for a (paid) workshop → a `payments` row is created with platform fee + instructor share → teacher sees earnings; admin manages payments.
+   A student submits a payment reference for a paid workshop → an admin verifies it → the registration is confirmed and the payment is split into platform commission and instructor earnings.
 
-4. **Catalog / RLS**
+4. **Internship services and report library**
+   Final-year levels (`L3`/`M2`) are assigned dual supervision when an eligible university teacher is available. Other students can request a university mentor for a configurable fee. After an internship, students can submit reports for admin review and publish approved reports in the digital library. A paid certificate request after report approval produces a QR-verifiable certificate. Report purchases create an author payout record and a platform commission.
+   Report authors can save their payout destination; it is visible only to the student and administrators and supports manual bank/CCP or Baridi Mob transfers.
+
+5. **Payment verification**
+   Configure transfer instructions, Baridi Mob details, Edahabia provider URL, and service prices in `Admin → Settings`. Payment references remain pending until an administrator verifies them in `Admin → Payments`; author payouts are also marked as transferred by an administrator. Edahabia requires a separately configured provider and callback integration for automatic payment confirmation.
+
+6. **Catalog / RLS**
    Admin manages universities/faculties/specializations/levels; only admins can delete (audit-logged). Regular users can only edit their own profile via the `update_own_profile` helper.
 
 ## Scripts
